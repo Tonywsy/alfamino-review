@@ -120,13 +120,16 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   tr:last-child td{border-bottom:none}
   tbody tr:nth-child(even) td{background:#f8fbf8}
   td.k{font-weight:800;color:#173f29;white-space:nowrap;background:#f1f7f1 !important}
-  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.num{font-variant-numeric:tabular-nums}
+  table.lab{table-layout:fixed;min-width:680px}
+  table.lab td,table.lab th{word-break:break-word}
   .hl{background:#fff3d6 !important;font-weight:800}
   table.min{min-width:520px}
 
   .defbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
   .defbox .d{border:1px dashed #c9dccb;border-radius:12px;padding:12px 14px;background:#fbfdfb;font-size:13.5px}
-  .defbox .d b{display:block;font-size:14px;margin-bottom:3px;color:#173f29}
+  .defbox .d>b:first-child{display:block;font-size:14px;margin-bottom:3px;color:#173f29}
+  .defbox .d b{color:#173f29}
 
   .steps{counter-reset:st;display:grid;gap:9px;margin-top:6px}
   .step{display:flex;gap:11px;align-items:flex-start;font-size:14px}
@@ -217,12 +220,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       <div class="tile">
         <div class="t">有关吗</div>
         <div class="h">有关，是「低残渣」的品类特性</div>
-        <p>100% 游离氨基酸 + 无乳糖 + 无低聚糖/膳食纤维，结肠拿到的残渣少。同类配方的随机对照试验里，报「便秘」的宝宝占 <b>27%</b>，深度水解组和对照组只有 <b>6%–8%</b><span class="cite"><a href="#s4">S4</a></span>。</p>
+        <p>100% 游离氨基酸 + 无乳糖 + 无低聚糖/膳食纤维，结肠拿到的残渣少。同类配方的随机对照试验里，报「便秘」的宝宝占 <b>27%</b>，深度水解组和对照组只有 <b>6%–8%</b><span class="cite"><a href="#s4">S4</a></span></p>
       </div>
       <div class="tile warn">
         <div class="t">7 天没拉 = 便秘？</div>
         <div class="h">不一定，先看大便性状和宝宝状态</div>
-        <p>如果拉出来是软糊、不痛苦、肚子软、吃睡长肉都正常，更像排便间隔拉长；<b>干硬成球、排出费力疼痛</b>，才更接近便秘<span class="cite"><a href="#s6">S6</a></span><span class="cite"><a href="#s7">S7</a></span>。</p>
+        <p>如果拉出来是软糊、不痛苦、肚子软、吃睡长肉都正常，更像排便间隔拉长；<b>干硬成球、排出费力疼痛</b>，才更接近便秘<span class="cite"><a href="#s6">S6</a></span><span class="cite"><a href="#s7">S7</a></span></p>
       </div>
       <div class="tile">
         <div class="t">现在做什么</div>
@@ -257,7 +260,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     <h2><span class="no">03</span>拆罐：标签上到底写了什么</h2>
     <p class="sub">以下数值均按 400g 罐身标签读数<span class="cite"><a href="#s2">S2</a></span>。标准冲调：100mL = 13.3g 配方粉 + 90mL 温开水（水温 ≤45℃；1 平勺约 4.43g，约 3 平勺）。</p>
     <div class="tw">
-      <table class="min">
+      <table class="min lab">
+        <colgroup><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:52%"></colgroup>
         <thead><tr><th>看什么</th><th>每 100g</th><th>每 100mL 标准冲调</th><th>读出来</th></tr></thead>
         <tbody>
           <tr>
@@ -286,13 +290,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           </tr>
           <tr>
             <td class="k">矿物质</td>
-            <td class="num">钙 500 · 磷 350 · 铁 5.00 · 锌 4.75 · 钠 180 · 钾 570（mg）</td>
-            <td class="num">钙 67 · 磷 47 · 铁 0.67 · 锌 0.63（mg）</td>
+            <td class="num">钙 500 · 磷 350<br>铁 5.00 · 锌 4.75<br>钠 180 · 钾 570（mg）</td>
+            <td class="num">钙 67 · 磷 47<br>铁 0.67 · 锌 0.63（mg）</td>
             <td>常规强化，按全营养设计</td>
           </tr>
           <tr>
             <td class="k">其他强化</td>
-            <td class="num">胆碱 44.4 · 肌醇 31.0 · 牛磺酸 35.0 · 左旋肉碱 7.5（mg）</td>
+            <td class="num">胆碱 44.4 · 肌醇 31.0<br>牛磺酸 35.0 · 左旋肉碱 7.5（mg）</td>
             <td class="num">—</td>
             <td>种类齐全</td>
           </tr>
@@ -419,7 +423,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </tr>
         <tr id="s2">
           <td class="id">S2</td>
-          <td>恩敏舒 400g 罐身标签实拍（电商商品详情页截图，2026-12-17 采集；原图存档：Clipboard_Screenshot 系列 4 张）
+          <td>恩敏舒 400g 罐身标签实拍（电商商品详情页截图，2026-12-17 采集，共 4 张罐身实拍图）
           <span class="use">支撑：配料表、每 100g／每 100mL 营养数值、DHA/ARA 74mg、渗透压约 290 mOsm/L、100mL＝13.3g 粉＋90mL 水、1 平勺约 4.43g。</span></td>
         </tr>
         <tr id="s3">
