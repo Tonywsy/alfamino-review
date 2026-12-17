@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>喝恩敏舒 7 天没拉，是奶粉的锅吗？｜葵爸特医配方拆解</title>
+<meta name="description" content="雀巢恩敏舒（氨基酸配方）为什么容易让宝宝排便变少、偏干？一项 509 人随机对照试验 + 罐身标签逐项拆解，附 7 天不排便的分型判断与就医信号。">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --g:#1f5f3a; --g2:#2e7d32; --g3:#5a9e5f; --ink:#1c2a22; --muted:#5d6b62;
+    --line:#e3ebe4; --paper:#f6faf5; --amber:#a86400; --amberbg:#fff6e2;
+    --red:#b23a2e; --redbg:#fdeeeb; --blue:#2f6f9e; --bluebg:#edf5fb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background:#eaf1e9;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  .topbar{background:#13251b;color:#cfe5d2;font-size:12.5px;text-align:center;padding:8px 14px;letter-spacing:.2px}
+  .topbar b{color:#ffe38a}
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px 64px}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;overflow:hidden;border-radius:22px;margin-top:14px;padding:34px 26px 30px;
+    background:radial-gradient(120% 90% at 88% 8%,rgba(190,232,158,.35) 0%,rgba(190,232,158,0) 55%),
+      linear-gradient(140deg,#123f2c 0%,#1f5f3a 46%,#3c8a53 100%);color:#fff}
+  .hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:2px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px;color:#e7f6e0}
+  .hero h1{font-size:30px;line-height:1.3;font-weight:900;margin:14px 0 6px;letter-spacing:.5px;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:#ffe38a}
+  .hero .lead{font-size:15px;color:#dcefdc;max-width:640px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:12.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+    padding:5px 11px;border-radius:8px;color:#f1faf0}
+  .chip.hot{background:#ffe38a;color:#4a3500;border-color:#ffe38a;font-weight:800}
+
+  /* ===== 通用块 ===== */
+  .sec{background:#fff;border-radius:18px;padding:22px 22px 20px;margin:16px 0;box-shadow:0 2px 16px rgba(31,95,58,.06)}
+  .sec h2{font-size:20px;font-weight:900;line-height:1.35;display:flex;gap:10px;align-items:baseline}
+  .sec h2 .no{flex:0 0 auto;font-size:12px;font-weight:900;color:#fff;background:var(--g2);border-radius:7px;padding:2px 8px;position:relative;top:-2px}
+  .sec .sub{color:var(--muted);font-size:13.5px;margin:6px 0 14px}
+  h3.mini{font-size:15px;font-weight:900;margin:16px 0 8px;color:#173f29}
+
+  .cite{display:inline-block;font-size:10.5px;font-weight:800;line-height:1.5;color:#1f5f3a;background:#e7f3e8;
+    border:1px solid #cbe5cf;border-radius:5px;padding:0 4px;margin:0 2px;text-decoration:none;vertical-align:2px}
+  .cite:hover{background:#1f5f3a;color:#fff}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .tile{border:1px solid var(--line);border-radius:14px;padding:15px 15px 14px;background:var(--paper)}
+  .tile .t{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.5px}
+  .tile .h{font-size:17px;font-weight:900;margin:5px 0 6px;line-height:1.45}
+  .tile p{font-size:13.5px;color:#3c4a40}
+  .tile .big{font-size:30px;font-weight:900;color:var(--g);line-height:1.15}
+  .tile.warn{background:var(--amberbg);border-color:#f0d9a4}
+  .tile.warn .t{color:var(--amber)} .tile.warn .big{color:var(--amber)}
+  .tile.danger{background:var(--redbg);border-color:#f2c9c1}
+  .tile.danger .t{color:var(--red)} .tile.danger .big{color:var(--red)}
+
+  .callout{border-radius:12px;padding:12px 15px;font-size:13.5px;margin-top:12px;border:1px solid}
+  .callout.good{background:#eef8ef;border-color:#bfe3c2;color:#23552c}
+  .callout.info{background:#eef4fb;border-color:#bfd6ec;color:#274e7a}
+  .callout.warn{background:var(--amberbg);border-color:#f0d9a4;color:#6e4a00}
+  .callout.danger{background:var(--redbg);border-color:#f2c9c1;color:#7d2a21}
+
+  .tw{overflow-x:auto;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+  th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#1f5f3a;color:#fff;font-weight:700;font-size:13px;white-space:nowrap;border-bottom:none}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even) td{background:#f8fbf8}
+  td.k{font-weight:800;color:#173f29;white-space:nowrap;background:#f1f7f1 !important}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hl{background:#fff3d6 !important;font-weight:800}
+  table.min{min-width:520px}
+
+  .defbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .defbox .d{border:1px dashed #c9dccb;border-radius:12px;padding:12px 14px;background:#fbfdfb;font-size:13.5px}
+  .defbox .d b{display:block;font-size:14px;margin-bottom:3px;color:#173f29}
+
+  .steps{counter-reset:st;display:grid;gap:9px;margin-top:6px}
+  .step{display:flex;gap:11px;align-items:flex-start;font-size:14px}
+  .step::before{counter-increment:st;content:counter(st);flex:0 0 24px;height:24px;border-radius:50%;
+    background:#e7f3e8;color:#1f5f3a;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+  .chart{width:100%;height:330px}
+  .chart-cap{font-size:12px;color:var(--muted);margin-top:6px}
+
+  .src{width:100%;font-size:13px;border-collapse:collapse;min-width:0}
+  .src td{border:none;border-bottom:1px solid var(--line);padding:10px 6px;background:#fff !important}
+  .src td.id{width:44px;font-weight:900;color:var(--g)}
+  .src tr:target td{background:#fff7d9 !important;box-shadow:inset 0 0 0 1px #f0dc9a}
+  .src tr:target td.id{box-shadow:inset 3px 0 0 #d9a300}
+  .src a{color:#1a5a8a;word-break:break-all;text-decoration:underline;text-decoration-color:#b9d2e6}
+  .src .use{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+
+  .foot{text-align:center;font-size:12px;color:#7d8c82;margin-top:18px;line-height:1.9}
+  .disclaimer{font-size:12.5px;color:#66756b;background:#f1f5f0;border-radius:12px;padding:14px 16px;margin-top:14px}
+  .disclaimer b{color:#1f5f3a}
+
+  .qa{display:grid;gap:8px;margin-top:8px}
+  .qa .q{font-weight:800;font-size:14px;color:#173f29}
+  .qa .q span{display:inline-block;background:#1f5f3a;color:#fff;border-radius:6px;font-size:11.5px;padding:0 6px;margin-right:6px;vertical-align:1px}
+
+  @media (max-width:760px){
+    .grid3{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .defbox{grid-template-columns:1fr}
+    .hero{padding:26px 18px 24px}
+    .hero h1{font-size:24px}
+    .sec{padding:18px 15px 16px}
+    .sec h2{font-size:18px}
+    .chart{height:290px}
+  }
+  @media print{
+    body{background:#fff}
+    .hero{border-radius:0}
+    .sec{box-shadow:none;border:1px solid var(--line);break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">非广告纯分享 · 个人建议谨慎参考 ｜ 本页为 <b>葵爸</b> 资料整合型拆解，独立观点，不代表任何品牌立场</div>
+
+<div class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="kicker">粉丝答疑 · 特医配方拆解</div>
+    <h1>喝恩敏舒 7 天没拉，<br>是<em>奶粉的锅</em>吗？</h1>
+    <p class="lead">氨基酸配方的「低残渣」是真的；但 7 天不排便，先别急着扣上「便秘」的帽子。一页看清：配方里有什么、研究里怎么说、什么时候该去医院。</p>
+    <div class="chips">
+      <span class="chip">0–12 月龄 · 食物蛋白过敏</span>
+      <span class="chip">国食注字 TY20205001</span>
+      <span class="chip hot">参考价 ¥463.6 / 400g</span>
+      <span class="chip">资料采集 2026-12-17</span>
+    </div>
+  </div>
+
+  <!-- ===== 00 读前必看 ===== -->
+  <div class="sec">
+    <h2><span class="no">00</span>读前必看：数据从哪来、能信几分</h2>
+    <p class="sub">不是实验室盲测，也不是官方检测报告；是一位母婴博主把公开资料逐条核对后的拆解。按可信度分两级：</p>
+    <div class="grid2">
+      <div class="tile">
+        <div class="t">🟢 可直接采信</div>
+        <p><b>① 罐身标签实拍</b>：配料表、营养成分表、冲调说明，来自 2026-12-17 电商商品详情页截图<span class="cite"><a href="#s2">S2</a></span>。<br>
+        <b>② 注册与适用信息</b>：雀巢健康科学官网产品页<span class="cite"><a href="#s1">S1</a></span>。<br>
+        <b>③ 研究数据</b>：同行评议随机对照试验<span class="cite"><a href="#s4">S4</a></span><span class="cite"><a href="#s5">S5</a></span>；诊断标准取自国际共识与权威机构公开页面<span class="cite"><a href="#s6">S6</a></span><span class="cite"><a href="#s7">S7</a></span><span class="cite"><a href="#s8">S8</a></span>。</p>
+      </div>
+      <div class="tile warn">
+        <div class="t">🟠 需留意 / 会变</div>
+        <p><b>① 价格</b>：电商参考价，随大促、补贴波动<span class="cite"><a href="#s10">S10</a></span>。<br>
+        <b>② 配方版本</b>：雀巢官网另一份营养成分表 PDF，与本罐标签数值不同<span class="cite"><a href="#s3">S3</a></span>，本页不混用（见下方提示）。<br>
+        <b>③ 研究外推</b>：试验人群是健康足月儿、用的是同类在研配方，不等于恩敏舒在过敏宝宝身上的发生率。</p>
+      </div>
+    </div>
+    <div class="callout warn"><b>版本提示：</b>本页配方数值全部按 <b>400g 国行罐身标签（2026-12-17 电商页实拍）</b>；雀巢官网公开的另一份营养成分表 PDF 数值不同（蛋白 14.38g、DHA 50mg/100g 等）<span class="cite"><a href="#s3">S3</a></span>，属另一个配方版本。收到货请以罐体标签为准，也别把两版数字混着横向对比。</div>
+    <div class="callout info"><b>边界一句话：</b>本页是科普与资料整合，<b>不构成医疗建议</b>。每个宝宝月龄、过敏程度、吃奶量都不同，是否便秘、要不要处理，请交给儿科或儿童消化科医生面诊判断。</div>
+  </div>
+
+  <!-- ===== 01 三句话结论 ===== -->
+  <div class="sec">
+    <h2><span class="no">01</span>先给结论：三句话说清</h2>
+    <p class="sub">赶时间的直接看这三块。</p>
+    <div class="grid3">
+      <div class="tile">
+        <div class="t">有关吗</div>
+        <div class="h">有关，是「低残渣」的品类特性</div>
+        <p>100% 游离氨基酸 + 无乳糖 + 无低聚糖/膳食纤维，结肠拿到的残渣少。同类配方的随机对照试验里，报「便秘」的宝宝占 <b>27%</b>，深度水解组和对照组只有 <b>6%–8%</b><span class="cite"><a href="#s4">S4</a></span>。</p>
+      </div>
+      <div class="tile warn">
+        <div class="t">7 天没拉 = 便秘？</div>
+        <div class="h">不一定，先看大便性状和宝宝状态</div>
+        <p>如果拉出来是软糊、不痛苦、肚子软、吃睡长肉都正常，更像排便间隔拉长；<b>干硬成球、排出费力疼痛</b>，才更接近便秘<span class="cite"><a href="#s6">S6</a></span><span class="cite"><a href="#s7">S7</a></span>。</p>
+      </div>
+      <div class="tile">
+        <div class="t">现在做什么</div>
+        <div class="h">先查三件事，别擅自动奶</div>
+        <p>① 冲调是不是偏浓；② 每天总奶量够不够；③ 有没有腹胀、呕吐、拒奶、体重不增这些要立刻就医的信号。<b>别自行停掉治疗奶换回普通奶粉。</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 02 身份卡 ===== -->
+  <div class="sec">
+    <h2><span class="no">02</span>它是什么：先认清这罐奶的身份</h2>
+    <p class="sub">恩敏舒不是「更高级的普通奶粉」，也不是「便秘奶粉」，它是一罐有明确适应人群的治疗性配方。</p>
+    <div class="tw">
+      <table>
+        <tbody>
+          <tr><td class="k">产品类别</td><td>特殊医学用途婴儿氨基酸配方食品（恩敏舒 / ALFAMINO）<span class="cite"><a href="#s1">S1</a></span></td></tr>
+          <tr><td class="k">注册号</td><td>国食注字 TY20205001<span class="cite"><a href="#s1">S1</a></span></td></tr>
+          <tr><td class="k">适用人群</td><td>0–12 月龄食物蛋白过敏婴儿<span class="cite"><a href="#s1">S1</a></span></td></tr>
+          <tr><td class="k">能否单一营养来源</td><td>可作为 0–6 月龄食物蛋白过敏婴儿的单一营养来源<span class="cite"><a href="#s1">S1</a></span></td></tr>
+          <tr><td class="k">使用前提</td><td>请在医生或临床营养师指导下使用<span class="cite"><a href="#s1">S1</a></span></td></tr>
+          <tr><td class="k">定位</td><td>牛奶蛋白过敏的重度情况，或深度水解配方 2–4 周仍无改善时使用<span class="cite"><a href="#s9">S9</a></span></td></tr>
+          <tr><td class="k">参考价</td><td class="num">¥463.6 / 400g ≈ <b>¥115.9 / 100g</b>（2026-12-17 页面截图，含补贴，仅作参考价）<span class="cite"><a href="#s10">S10</a></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout good"><b>一句话定位：</b>它是给「牛奶蛋白过敏、而且医生判断需要用到氨基酸配方」的宝宝准备的。普通宝宝不需要，拿来「通便」或「调理肠胃」更不是它的用途。</div>
+  </div>
+
+  <!-- ===== 03 标签拆解 ===== -->
+  <div class="sec">
+    <h2><span class="no">03</span>拆罐：标签上到底写了什么</h2>
+    <p class="sub">以下数值均按 400g 罐身标签读数<span class="cite"><a href="#s2">S2</a></span>。标准冲调：100mL = 13.3g 配方粉 + 90mL 温开水（水温 ≤45℃；1 平勺约 4.43g，约 3 平勺）。</p>
+    <div class="tw">
+      <table class="min">
+        <thead><tr><th>看什么</th><th>每 100g</th><th>每 100mL 标准冲调</th><th>读出来</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="k">蛋白质（等同物）</td>
+            <td class="num hl">13.30 g</td>
+            <td class="num">1.77 g</td>
+            <td>配料是一串单体氨基酸（L-天冬氨酸、L-苏氨酸……L-组氨酸），<b>100% 游离氨基酸</b>，没有完整牛奶蛋白，也没有肽段 → 致敏性最低</td>
+          </tr>
+          <tr>
+            <td class="k">脂肪</td>
+            <td class="num">24.60 g</td>
+            <td class="num">3.27 g</td>
+            <td>含<b>中链甘油三酯（MCT）</b>，好吸收；亚油酸 3.50 g、α-亚麻酸 350 mg；DHA 74.0 mg、ARA 74.0 mg</td>
+          </tr>
+          <tr>
+            <td class="k">碳水化合物</td>
+            <td class="num hl">56.6 g</td>
+            <td class="num">7.5 g</td>
+            <td>葡萄糖浆 + 马铃薯淀粉；<b>无乳糖</b>；配料表里<b>没有低聚糖 / 膳食纤维</b></td>
+          </tr>
+          <tr>
+            <td class="k">渗透压</td>
+            <td class="num">—</td>
+            <td class="num">约 290 mOsm/L</td>
+            <td>标准冲调液的标示值；冲得越浓，渗透压越高</td>
+          </tr>
+          <tr>
+            <td class="k">矿物质</td>
+            <td class="num">钙 500 · 磷 350 · 铁 5.00 · 锌 4.75 · 钠 180 · 钾 570（mg）</td>
+            <td class="num">钙 67 · 磷 47 · 铁 0.67 · 锌 0.63（mg）</td>
+            <td>常规强化，按全营养设计</td>
+          </tr>
+          <tr>
+            <td class="k">其他强化</td>
+            <td class="num">胆碱 44.4 · 肌醇 31.0 · 牛磺酸 35.0 · 左旋肉碱 7.5（mg）</td>
+            <td class="num">—</td>
+            <td>种类齐全</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout good"><b>拆完只看三处：</b>蛋白是<b>游离氨基酸</b>（没渣）、碳水<b>没有乳糖也没有低聚糖/纤维</b>（没发酵底料）、<b>标准冲调渗透压约 290 mOsm/L</b>（冲浓了更高）。——这三条，正好就是下面「排便变少」的底层原因。</div>
+  </div>
+
+  <!-- ===== 04 机制 + 图表 ===== -->
+  <div class="sec">
+    <h2><span class="no">04</span>为什么喝了会「少拉、偏干」</h2>
+    <p class="sub">不是宝宝娇气，也不是奶粉「有问题」，是这一类配方的共同特点：低残渣。</p>
+    <div class="grid3">
+      <div class="tile">
+        <div class="t">原因 ① 没「渣」</div>
+        <div class="h">蛋白几乎全在小肠吸收</div>
+        <p>游离氨基酸不用消化，几乎全部被吸收，到达结肠的蛋白残渣极少 → 粪便体积小，次数自然少。</p>
+      </div>
+      <div class="tile">
+        <div class="t">原因 ② 没「底料」</div>
+        <div class="h">缺乳糖和低聚糖/纤维</div>
+        <p>结肠里能被菌群发酵的东西少了，短链脂肪酸（刺激肠蠕动的那类产物）和水分的来源也跟着少 → 大便偏干。</p>
+      </div>
+      <div class="tile">
+        <div class="t">原因 ③ 水没跟上</div>
+        <div class="h">冲浓了 / 奶量不够</div>
+        <p>粉多加一勺，渗透压和溶质负荷都往上走；这罐奶偏苦，有的宝宝吃不够，残渣更少、大便更干。</p>
+      </div>
+    </div>
+
+    <h3 class="mini">研究里长什么样：509 个健康足月宝宝的随机对照试验<span class="cite"><a href="#s4">S4</a></span></h3>
+    <div id="chartFreq" class="chart" role="img" aria-label="三个配方组在14至120日龄的平均每日排便次数柱状图"></div>
+    <div class="chart-cap">每天排便次数（均值）。第 30 天氨基酸组 2.5 次 vs 深度水解 3.4 / 对照 3.6（P&lt;0.001）；到第 120 天，三组差异消失。</div>
+
+    <div id="chartPct" class="chart" style="margin-top:8px" role="img" aria-label="第30天硬便比例与全程便秘不良事件发生率柱状图"></div>
+    <div class="chart-cap">两项指标定义不同：<b>硬便</b>＝第 30 天家长 24 小时回忆里「hard」性状的比例（对照 2%、深度水解 1%、氨基酸 18%）<span class="cite"><a href="#s4">S4</a></span>；<b>「便秘」</b>＝整个试验期间经医学确认的不良事件（对照 8%、深度水解 6%、氨基酸 27%，P&lt;0.001）<span class="cite"><a href="#s4">S4</a></span>。</div>
+
+    <div class="tw" style="margin-top:14px">
+      <table class="min">
+        <thead><tr><th>研究</th><th>对象与设计</th><th>看到了什么</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="k">Adams 2021<br>BMC Pediatrics 21:323</td>
+            <td>509 名健康足月儿，12–16 日龄入组，随访到 120 日龄；三组：市售深度水解 / 在研深度水解 / 在研氨基酸配方；<b>美赞臣资助</b><span class="cite"><a href="#s4">S4</a></span></td>
+            <td>第 30 天排便次数 2.5 vs 3.4 / 3.6 次/天；硬便 18% vs 1% / 2%；「便秘」不良事件 27% vs 6% / 8%；第 120 天排便次数差异消失，硬便仍偏多<span class="cite"><a href="#s4">S4</a></span></td>
+          </tr>
+          <tr>
+            <td class="k">Borschel 2013<br>Clin Pediatr 52:910</td>
+            <td>健康足月新生儿，氨基酸配方 vs 深度水解配方，随访到 112 日龄；<b>雅培资助</b><span class="cite"><a href="#s5">S5</a></span></td>
+            <td>14、28 日龄时，氨基酸组每天排便次数、被家长评为「成形便」的次数都少于深度水解组；两组生长无差异<span class="cite"><a href="#s5">S5</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>三条必须说清：</b>① 两项研究都由配方厂商资助；② 试验用的氨基酸配方是<b>同类「在研」配方，不是恩敏舒本身</b>；③ 受试者是健康足月儿，不是过敏宝宝，因此<b>发生率不能直接照搬到你家娃</b>。但两项研究方向一致：氨基酸配方 → 排便次数更少、大便偏干的比例更高。这是品类共性，不是恩敏舒独有的问题；不同氨基酸配方之间谁更容易便秘，目前也没有头对头比较。</div>
+  </div>
+
+  <!-- ===== 05 判断 ===== -->
+  <div class="sec">
+    <h2><span class="no">05</span>回到问题：7 天没拉，算不算便秘？</h2>
+    <p class="sub">医学上的功能性便秘，不是只数天数。先看标准，再对号入座。</p>
+    <div class="defbox">
+      <div class="d"><b>罗马 IV（≤4 岁宝宝）</b>以下 5 条里<b>至少 2 条</b>、并且<b>持续至少 1 个月</b>：每周排便 ≤2 次；曾经憋便；排便疼痛或大便干硬；大便粗大；直肠内摸到粪块<span class="cite"><a href="#s6">S6</a></span>。</div>
+      <div class="d"><b>美国 NIDDK 的通俗版</b>：每周排便少于 2 次；大便干、硬、成球；排便困难或疼痛。若持续 2 周不缓解或伴出血、腹胀、呕吐、体重下降，要看医生<span class="cite"><a href="#s7">S7</a></span>。</div>
+    </div>
+    <div class="callout info"><b>那「攒肚」是什么？</b>就是排便间隔长，但大便软、宝宝不痛苦、吃睡和生长都正常。对生长发育良好的宝宝，<b>排便间隔长本身不等于便秘</b>，关键看性状、排便是否痛苦和整体状态<span class="cite"><a href="#s8">S8</a></span>。单看 7 天，下不了「便秘」的诊断。</div>
+
+    <div class="grid3" style="margin-top:14px">
+      <div class="tile">
+        <div class="t">可以先观察</div>
+        <div class="h">拉出来是软的，人不难受</div>
+        <p>大便呈<b>软糊 / 膏状</b>；排便时不哭不挣；肚子软、不胀；吃奶好、睡得好、<b>体重在涨</b>。<br>→ 做好记录，等下一次；把冲调比例核对一遍。</p>
+      </div>
+      <div class="tile warn">
+        <div class="t">建议门诊看看</div>
+        <div class="h">大便干硬、拉得痛苦</div>
+        <p><b>干硬成球 / 羊粪蛋</b>；排便时哭闹、脸涨红、用力；肛门有血丝或肛裂；间隔越来越长或反复出现。<br>→ 儿科 / 儿童消化科；用药由医生决定。</p>
+      </div>
+      <div class="tile danger">
+        <div class="t">尽快就医（别等）</div>
+        <div class="h">这些信号一个都别拖</div>
+        <p>肚子胀得发硬＋呕吐（尤其黄绿色）；拒奶、吃奶明显减少；精神差、嗜睡；便血；<b>体重不增或下降</b>；胎便超过 48 小时才排<span class="cite"><a href="#s8">S8</a></span>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 06 还要查什么 ===== -->
+  <div class="sec">
+    <h2><span class="no">06</span>除了奶粉本身，这两周还要查这 5 件事</h2>
+    <p class="sub">很多「7 天不拉」不是单一原因，下面几条一条条过。</p>
+    <div class="steps">
+      <div class="step"><div><b>冲调有没有偏浓。</b>标准是 100mL = 13.3g 粉（约 3 平勺）+ 90mL 水<span class="cite"><a href="#s2">S2</a></span>。用配套量勺、平勺取粉、先加水再放粉；别觉得「多加点更有营养」。</div></div>
+      <div class="step"><div><b>每天总奶量够不够。</b>这类配方口味偏苦、渗透压不低，有的宝宝会拒奶或吃吃停停；吃得少，大便自然更少。对照罐身喂哺建议和宝宝体重增长一起看。</div></div>
+      <div class="step"><div><b>是不是刚换奶、换得太急。</b>从母乳或普通配方换到氨基酸配方，有的宝宝需要过渡期；怎么换、换多快，听开奶医生的安排。</div></div>
+      <div class="step"><div><b>已加辅食的话：纤维和水够不够。</b>菜泥、西梅泥、适量饮水；刚加辅食阶段排便规律本来就会变。</div></div>
+      <div class="step"><div><b>过敏本身控制住了没有。</b>便秘也可以是牛奶蛋白过敏的表现之一；如果湿疹、血便、呕吐等还在反复，说明要复诊评估，而不是只盯着大便。</div></div>
+    </div>
+    <div class="callout danger"><b>三件别自己来：</b>① 别因为便秘<b>自行停掉氨基酸配方、换回普通奶粉</b>（过敏可能反弹）；② 别自行喂<b>乳果糖、开塞露</b>等通便产品；③ 别用小月龄宝宝不适合的「偏方」灌肠、喂果汁。</div>
+    <div class="callout good"><b>可以做的辅助（在医生允许的前提下）：</b>按标准比例冲调；两餐之间少量补温水；顺时针轻柔揉腹；清醒时做蹬腿、自行车腿被动操；已加辅食的补纤维和水。若 7 天仍未排或宝宝不舒服，直接就诊。</div>
+  </div>
+
+  <!-- ===== 07 复诊 3 问 ===== -->
+  <div class="sec">
+    <h2><span class="no">07</span>去复诊，把这三句问医生</h2>
+    <div class="qa">
+      <div class="q"><span>Q1</span>他现在算功能性便秘，还是低残渣配方带来的排便间隔延长？</div>
+      <div class="q"><span>Q2</span>需不需要干预（比如乳果糖）？怎么用、用多久？</div>
+      <div class="q"><span>Q3</span>氨基酸配方还要喝多久？什么时候可以试降阶梯回深度水解？</div>
+    </div>
+    <div class="callout info"><b>关于喝多久：</b>氨基酸配方不是「一直喝下去」的奶。ESPGHAN 2024 立场文件的流程图写的是：回避饮食<b>考虑 6 个月，或到 9–12 月龄</b>；何时从氨基酸配方降到深度水解，要医生按宝宝耐受情况评估，别自己降<span class="cite"><a href="#s9">S9</a></span>。</div>
+  </div>
+
+  <!-- ===== 08 来源 ===== -->
+  <div class="sec">
+    <h2><span class="no">08</span>本页数据来源（逐条可点）</h2>
+    <p class="sub">正文里的每个数字后面都挂了编号，点编号可跳到这里；每条来源注明它撑的是哪句话。</p>
+    <table class="src">
+      <tbody>
+        <tr id="s1">
+          <td class="id">S1</td>
+          <td>雀巢健康科学（中国）· 恩敏舒产品页<br><a href="https://www.nestlehealthscience.cn/brands/althera-alfare-alfamino/alfamino" target="_blank" rel="noopener">https://www.nestlehealthscience.cn/brands/althera-alfare-alfamino/alfamino</a>
+          <span class="use">支撑：注册号国食注字TY20205001、适用 0–12 月龄食物蛋白过敏婴儿、0–6 月龄可作单一营养来源、医生或临床营养师指导。</span></td>
+        </tr>
+        <tr id="s2">
+          <td class="id">S2</td>
+          <td>恩敏舒 400g 罐身标签实拍（电商商品详情页截图，2026-12-17 采集；原图存档：Clipboard_Screenshot 系列 4 张）
+          <span class="use">支撑：配料表、每 100g／每 100mL 营养数值、DHA/ARA 74mg、渗透压约 290 mOsm/L、100mL＝13.3g 粉＋90mL 水、1 平勺约 4.43g。</span></td>
+        </tr>
+        <tr id="s3">
+          <td class="id">S3</td>
+          <td>雀巢健康科学 · 恩敏舒营养成分表 PDF（另一版本）<br><a href="https://www.nestlehealthscience.cn/sites/g/files/dnigna421/files/brands/documents/%e6%81%a9%e6%95%8f%e8%88%92%e8%90%a5%e5%85%bb%e6%88%90%e5%88%86%e8%a1%a8.pdf" target="_blank" rel="noopener">nestlehealthscience.cn/…/恩敏舒营养成分表.pdf</a>
+          <span class="use">支撑：版本差异提示（该 PDF 为蛋白 14.38g、DHA 50mg/100g 等的另一版本，本页主体数值不采用它）。</span></td>
+        </tr>
+        <tr id="s4">
+          <td class="id">S4</td>
+          <td>Adams CB, Johnston WH, Deulofeut H, et al. Growth and tolerance of healthy, term infants fed lower protein extensively hydrolyzed or amino acid-based formula: double-blind, randomized, controlled trial. <i>BMC Pediatrics</i>. 2021;21:323.<br><a href="https://doi.org/10.1186/s12887-021-02617-z" target="_blank" rel="noopener">https://doi.org/10.1186/s12887-021-02617-z</a>
+          <span class="use">支撑：509 名足月儿；第 30 天排便 2.5 vs 3.4/3.6 次；硬便 18% vs 1%/2%；「便秘」不良事件 27% vs 6%/8%；第 120 天排便次数差异消失；美赞臣资助。</span></td>
+        </tr>
+        <tr id="s5">
+          <td class="id">S5</td>
+          <td>Borschel MW, Ziegler EE, Wedig RT, Oliver JS. Growth of healthy term infants fed an extensively hydrolyzed casein-based or free amino acid-based infant formula: a randomized, double-blind, controlled trial. <i>Clin Pediatr (Phila)</i>. 2013;52(10):910-917. PMID 23820000.<br><a href="https://pubmed.ncbi.nlm.nih.gov/23820000/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/23820000/</a>
+          <span class="use">支撑：氨基酸组 14、28 日龄排便次数与「成形便」次数少于深度水解组；生长无差异；雅培营养资助。</span></td>
+        </tr>
+        <tr id="s6">
+          <td class="id">S6</td>
+          <td>Rome IV criteria for functional constipation in infants/toddlers (Table 1, <i>Front Pediatr</i>. 2022;10:832877)<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8890489/table/T1/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC8890489/table/T1/</a>
+          <span class="use">支撑：≤4 岁功能性便秘的 5 项标准与「至少 2 项、持续 1 个月」。</span></td>
+        </tr>
+        <tr id="s7">
+          <td class="id">S7</td>
+          <td>NIDDK（美国国立糖尿病、消化和肾脏疾病研究所）· Constipation in Children: Definition &amp; Facts<br><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/constipation-children/definition-facts" target="_blank" rel="noopener">https://www.niddk.nih.gov/health-information/digestive-diseases/constipation-children/definition-facts</a>
+          <span class="use">支撑：每周少于 2 次、干硬成球、排便困难或疼痛的定义；持续 2 周不缓解或伴出血、腹胀、呕吐、体重下降需就医。</span></td>
+        </tr>
+        <tr id="s8">
+          <td class="id">S8</td>
+          <td>Ho JMD, How CH. Chronic constipation in infants and children. <i>Singapore Med J</i>. 2020;61(2):63-68.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052003/pdf/SMJ-61-63.pdf" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC7052003/pdf/SMJ-61-63.pdf</a>
+          <span class="use">支撑：生长良好的宝宝排便间隔长不算便秘；红旗征包括胎便超过 48 小时、呕吐伴腹胀、体重不增等。</span></td>
+        </tr>
+        <tr id="s9">
+          <td class="id">S9</td>
+          <td>Vandenplas Y, et al. An ESPGHAN Position Paper on the Diagnosis, Management, and Prevention of Cow's Milk Allergy. <i>J Pediatr Gastroenterol Nutr</i>. 2024;78(2):386-413.<br><a href="https://www.espghan.org/dam/jcr:aaf17bec-ca96-403a-8677-eafc202bb35d/J%20pediatr%20gastroenterol%20nutr%20-%202024%20-%20Vandenplas%20-%20An%20ESPGHAN%20Position%20Paper%20on%20the%20Diagnosis%20Management%20and.pdf" target="_blank" rel="noopener">espghan.org · ESPGHAN 2024 CMPA 立场文件（PDF）</a>
+          <span class="use">支撑：重度牛奶蛋白过敏症状用氨基酸配方；回避饮食考虑 6 个月或至 9–12 月龄；降阶梯需专业评估。</span></td>
+        </tr>
+        <tr id="s10">
+          <td class="id">S10</td>
+          <td>电商商品页截图（2026-12-17 采集）：恩敏舒 400g/1 罐，页面价 ¥463.6（政府补贴后，原价 ¥488）；规格页另见 4 罐、6 罐装
+          <span class="use">支撑：参考价与克单价折算（463.6 ÷ 400 × 100 ≈ 115.9 元/100g）。价格随活动波动，仅作参考。</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="disclaimer">
+      <b>免责声明：</b>本页为个人资料整合与科普，非广告、非官方背书，<b>不构成医疗建议</b>；产品配方与标签请以实物为准，价格以实际页面为准。研究数据来自公开同行评议文献，受试人群与配方品牌见来源说明，不能直接等同于个体结果。<b>母乳是婴儿最理想的食物。</b>特殊医学用途配方食品须在医生或临床营养师指导下使用。
+    </div>
+    <div class="foot">葵爸 · 硬核拆解 ｜ 数据驱动，不吹不黑 ｜ 采集 2026-12-17</div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var C = { control:'#9fb49f', ehf:'#4d86b0', aaf:'#d17a14' };
+  var groups = ['对照（市售深度水解）','深度水解（在研）','氨基酸配方（在研）'];
+  var colors = [C.control, C.ehf, C.aaf];
+
+  var freqChart = echarts.init(document.getElementById('chartFreq'));
+  freqChart.setOption({
+    color: colors,
+    tooltip:{ trigger:'axis', axisPointer:{type:'shadow'}, valueFormatter:function(v){ return v + ' 次/天'; } },
+    legend:{ bottom:0, itemWidth:12, itemHeight:12, textStyle:{fontSize:12,color:'#3c4a40'} },
+    grid:{ left:44, right:14, top:34, bottom:56 },
+    xAxis:{ type:'category', data:['第 14 天','第 30 天','第 60 天','第 90 天','第 120 天'],
+      axisLine:{lineStyle:{color:'#c9d8cb'}}, axisTick:{show:false}, axisLabel:{color:'#4c5c51', fontSize:12} },
+    yAxis:{ type:'value', name:'次 / 天', nameTextStyle:{color:'#7d8c82', fontSize:11}, max:4,
+      splitLine:{lineStyle:{color:'#edf2ed'}}, axisLabel:{color:'#7d8c82', fontSize:11} },
+    series:[
+      { name:groups[0], type:'bar', barGap:'12%', barWidth:'22%', data:[2.9,3.6,3.0,2.5,2.4],
+        label:{show:false} },
+      { name:groups[1], type:'bar', barWidth:'22%', data:[3.3,3.4,2.5,2.5,2.3] },
+      { name:groups[2], type:'bar', barWidth:'22%', data:[3.2,2.5,2.2,1.9,2.1],
+        label:{show:true, position:'top', fontSize:11, color:'#8a5200', fontWeight:'bold',
+          formatter:function(p){ return p.value; }} }
+    ]
+  });
+
+  var pctChart = echarts.init(document.getElementById('chartPct'));
+  pctChart.setOption({
+    color: colors,
+    tooltip:{ trigger:'axis', axisPointer:{type:'shadow'}, valueFormatter:function(v){ return v + '%'; } },
+    legend:{ bottom:0, itemWidth:12, itemHeight:12, textStyle:{fontSize:12,color:'#3c4a40'} },
+    grid:{ left:44, right:14, top:38, bottom:66 },
+    xAxis:{ type:'category', data:['第 30 天 · 拉出硬便的宝宝','整个试验 · 报「便秘」的宝宝'],
+      axisLine:{lineStyle:{color:'#c9d8cb'}}, axisTick:{show:false},
+      axisLabel:{color:'#4c5c51', fontSize:12, interval:0, lineHeight:16} },
+    yAxis:{ type:'value', name:'%', max:32, nameTextStyle:{color:'#7d8c82', fontSize:11},
+      splitLine:{lineStyle:{color:'#edf2ed'}}, axisLabel:{color:'#7d8c82', fontSize:11, formatter:'{value}%'} },
+    series:[
+      { name:groups[0], type:'bar', barGap:'14%', barWidth:'20%', data:[2,8],
+        label:{show:true, position:'top', fontSize:11, color:'#5c6b60', formatter:'{c}%'} },
+      { name:groups[1], type:'bar', barWidth:'20%', data:[1,6],
+        label:{show:true, position:'top', fontSize:11, color:'#3a6f92', formatter:'{c}%'} },
+      { name:groups[2], type:'bar', barWidth:'20%', data:[18,27],
+        label:{show:true, position:'top', fontSize:12, color:'#8a5200', fontWeight:'bold', formatter:'{c}%'} }
+    ]
+  });
+
+  window.addEventListener('resize', function(){ freqChart.resize(); pctChart.resize(); });
+})();
+</script>
+</body>
+</html>
